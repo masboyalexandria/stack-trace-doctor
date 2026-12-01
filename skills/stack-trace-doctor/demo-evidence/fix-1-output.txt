@@ -1,0 +1,6 @@
+Protocols: 177
+- Steakhouse Financial: $2753981495 (Base, Ethereum, Robinhood Chain, Arbitrum, Solana, Monad, Arc, Katana, Polygon, Unichain, Corn)
+- Gauntlet: $1577685462 (Base, Binance, Ethereum, Arbitrum, Stable, Morph, Solana, Hyperliquid L1, Polygon, Optimism, Unichain, Katana, Arc, Tempo)
+- Veda: $1563415482 (Ink, Ethereum, Optimism, Monad, Plasma, Hyperliquid L1, Arbitrum, Base, Berachain, Sonic, Binance, BOB, Scroll)
+- USDD: $1055793606 (Tron, Ethereum, Binance)
+- Nonce Capital: $513783671 (Ethereum, Optimism)

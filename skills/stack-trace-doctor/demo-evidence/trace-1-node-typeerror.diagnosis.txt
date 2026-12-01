@@ -1,0 +1,18 @@
+Stack Trace Doctor v1.0.0 — JavaScript/TypeScript trace
+
+Error: TypeError: Cannot read properties of undefined (reading 'map')
+Innermost user frame: summarize at file:///home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize-board.mjs:19:27
+Frames: 5 total — 2 user, 0 library, 3 internal
+
+Ranked likely causes (pattern: js-typeerror-read-undefined):
+  1. The value is undefined at access time — most often a missing key/field on the object, or data that has not loaded yet (async race).
+     Next check: Log the object right before this line (console.log(JSON.stringify(obj, null, 2))) and compare its keys with what the code expects.
+     Fix: Use the correct key, or guard the access: `obj?.prop?.map(...)` / `if (!obj?.prop) return;` and await the load before use.
+  2. A function returned undefined where the caller expected data (missing return, or an early return on an error path).
+     Next check: Open the function that produced this value and check every return path returns the expected shape.
+     Fix: Return the data on all paths, or throw a descriptive error instead of silently returning undefined.
+  3. An API/response shape changed (renamed or nested field) so the old property path no longer exists.
+     Next check: Print the raw response keys (Object.keys(data)) and diff them against the property path in the code.
+     Fix: Update the property path to the current shape, and add a shape check at the boundary where the response enters your code.
+
+Note: cause ranking is pattern-based, not proof. Verify with the next check before applying a fix.

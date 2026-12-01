@@ -1,0 +1,118 @@
+{
+  "tool": "stack-trace-doctor",
+  "version": "1.0.0",
+  "source": "demo-evidence/trace-3-module-not-found.txt",
+  "language": "javascript",
+  "errorType": "Error",
+  "message": "Cannot find module 'axios'",
+  "code": "MODULE_NOT_FOUND",
+  "innermostUserFrame": {
+    "function": "Object.<anonymous>",
+    "file": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/scratch-missing-module/fetch-prices.cjs",
+    "line": 3,
+    "column": 15,
+    "location": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/scratch-missing-module/fetch-prices.cjs:3:15",
+    "source": null
+  },
+  "counts": {
+    "total": 9,
+    "user": 1,
+    "library": 0,
+    "internal": 8
+  },
+  "frames": [
+    {
+      "function": "Module._resolveFilename",
+      "file": "node:internal/modules/cjs/loader",
+      "line": 1564,
+      "column": 15,
+      "kind": "internal",
+      "location": "node:internal/modules/cjs/loader:1564:15"
+    },
+    {
+      "function": "wrapResolveFilename",
+      "file": "node:internal/modules/cjs/loader",
+      "line": 1118,
+      "column": 27,
+      "kind": "internal",
+      "location": "node:internal/modules/cjs/loader:1118:27"
+    },
+    {
+      "function": "defaultResolveImplForCJSLoading",
+      "file": "node:internal/modules/cjs/loader",
+      "line": 1142,
+      "column": 10,
+      "kind": "internal",
+      "location": "node:internal/modules/cjs/loader:1142:10"
+    },
+    {
+      "function": "resolveForCJSWithHooks",
+      "file": "node:internal/modules/cjs/loader",
+      "line": 1169,
+      "column": 12,
+      "kind": "internal",
+      "location": "node:internal/modules/cjs/loader:1169:12"
+    },
+    {
+      "function": "Module._load",
+      "file": "node:internal/modules/cjs/loader",
+      "line": 1341,
+      "column": 5,
+      "kind": "internal",
+      "location": "node:internal/modules/cjs/loader:1341:5"
+    },
+    {
+      "function": "wrapModuleLoad",
+      "file": "node:internal/modules/cjs/loader",
+      "line": 261,
+      "column": 19,
+      "kind": "internal",
+      "location": "node:internal/modules/cjs/loader:261:19"
+    },
+    {
+      "function": "Module.require",
+      "file": "node:internal/modules/cjs/loader",
+      "line": 1674,
+      "column": 12,
+      "kind": "internal",
+      "location": "node:internal/modules/cjs/loader:1674:12"
+    },
+    {
+      "function": "require",
+      "file": "node:internal/modules/helpers",
+      "line": 157,
+      "column": 16,
+      "kind": "internal",
+      "location": "node:internal/modules/helpers:157:16"
+    },
+    {
+      "function": "Object.<anonymous>",
+      "file": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/scratch-missing-module/fetch-prices.cjs",
+      "line": 3,
+      "column": 15,
+      "kind": "user",
+      "location": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/scratch-missing-module/fetch-prices.cjs:3:15"
+    }
+  ],
+  "chain": null,
+  "matchedPattern": "js-module-not-found-cjs",
+  "matchedPatterns": [
+    "js-module-not-found-cjs"
+  ],
+  "causes": [
+    {
+      "rank": 1,
+      "patternId": "js-module-not-found-cjs",
+      "cause": "The package is not installed in this project (no node_modules entry), or dependencies were never installed after cloning.",
+      "check": "Look for the package in package.json dependencies and in node_modules; run `npm ls <package>` (or your package manager's equivalent).",
+      "fix": "Run `npm install` (installs everything in package.json) or `npm install <package>` to add it."
+    },
+    {
+      "rank": 2,
+      "patternId": "js-module-not-found-cjs",
+      "cause": "Wrong relative path in a local require/import (file moved, renamed, or wrong number of ../ segments).",
+      "check": "Resolve the path by hand from the requiring file's directory and confirm the target file exists with that exact name and extension.",
+      "fix": "Correct the relative path; in ESM include the file extension (e.g. './util.js')."
+    }
+  ]
+}

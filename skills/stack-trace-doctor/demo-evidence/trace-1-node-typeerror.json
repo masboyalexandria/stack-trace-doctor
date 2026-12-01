@@ -1,0 +1,93 @@
+{
+  "tool": "stack-trace-doctor",
+  "version": "1.0.0",
+  "source": "demo-evidence/trace-1-node-typeerror.txt",
+  "language": "javascript",
+  "errorType": "TypeError",
+  "message": "Cannot read properties of undefined (reading 'map')",
+  "code": null,
+  "innermostUserFrame": {
+    "function": "summarize",
+    "file": "file:///home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize-board.mjs",
+    "line": 19,
+    "column": 27,
+    "location": "file:///home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize-board.mjs:19:27",
+    "source": null
+  },
+  "counts": {
+    "total": 5,
+    "user": 2,
+    "library": 0,
+    "internal": 3
+  },
+  "frames": [
+    {
+      "function": "summarize",
+      "file": "file:///home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize-board.mjs",
+      "line": 19,
+      "column": 27,
+      "kind": "user",
+      "location": "file:///home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize-board.mjs:19:27"
+    },
+    {
+      "function": null,
+      "file": "file:///home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize-board.mjs",
+      "line": 25,
+      "column": 17,
+      "kind": "user",
+      "location": "file:///home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize-board.mjs:25:17"
+    },
+    {
+      "function": "ModuleJob.run",
+      "file": "node:internal/modules/esm/module_job",
+      "line": 561,
+      "column": 25,
+      "kind": "internal",
+      "location": "node:internal/modules/esm/module_job:561:25"
+    },
+    {
+      "function": null,
+      "file": "async node:internal/modules/esm/loader",
+      "line": 647,
+      "column": 26,
+      "kind": "internal",
+      "location": "async node:internal/modules/esm/loader:647:26"
+    },
+    {
+      "function": "asyncRunEntryPointWithESMLoader",
+      "file": "node:internal/modules/run_main",
+      "line": 101,
+      "column": 5,
+      "kind": "internal",
+      "location": "node:internal/modules/run_main:101:5"
+    }
+  ],
+  "chain": null,
+  "matchedPattern": "js-typeerror-read-undefined",
+  "matchedPatterns": [
+    "js-typeerror-read-undefined"
+  ],
+  "causes": [
+    {
+      "rank": 1,
+      "patternId": "js-typeerror-read-undefined",
+      "cause": "The value is undefined at access time — most often a missing key/field on the object, or data that has not loaded yet (async race).",
+      "check": "Log the object right before this line (console.log(JSON.stringify(obj, null, 2))) and compare its keys with what the code expects.",
+      "fix": "Use the correct key, or guard the access: `obj?.prop?.map(...)` / `if (!obj?.prop) return;` and await the load before use."
+    },
+    {
+      "rank": 2,
+      "patternId": "js-typeerror-read-undefined",
+      "cause": "A function returned undefined where the caller expected data (missing return, or an early return on an error path).",
+      "check": "Open the function that produced this value and check every return path returns the expected shape.",
+      "fix": "Return the data on all paths, or throw a descriptive error instead of silently returning undefined."
+    },
+    {
+      "rank": 3,
+      "patternId": "js-typeerror-read-undefined",
+      "cause": "An API/response shape changed (renamed or nested field) so the old property path no longer exists.",
+      "check": "Print the raw response keys (Object.keys(data)) and diff them against the property path in the code.",
+      "fix": "Update the property path to the current shape, and add a shape check at the boundary where the response enters your code."
+    }
+  ]
+}

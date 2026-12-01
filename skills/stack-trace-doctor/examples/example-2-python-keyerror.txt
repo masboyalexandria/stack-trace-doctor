@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py", line 33, in <module>
+    main()
+  File "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py", line 26, in main
+    summary = summarize(board)
+              ^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py", line 18, in summarize
+    total = sum(row_tvl(r) for r in rows)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py", line 18, in <genexpr>
+    total = sum(row_tvl(r) for r in rows)
+                ^^^^^^^^^^
+  File "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py", line 13, in row_tvl
+    return row["tvl"]
+           ~~~^^^^^^^
+KeyError: 'tvl'

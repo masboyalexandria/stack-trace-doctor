@@ -1,0 +1,16 @@
+Stack Trace Doctor v1.0.0 — Python trace
+
+Error: KeyError: 'tvl'
+Innermost user frame: row_tvl at /home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py:13
+  Source: return row["tvl"]
+Frames: 5 total — 5 user, 0 library, 0 internal
+
+Ranked likely causes (pattern: py-keyerror):
+  1. The dictionary does not contain that key — field-name mismatch (e.g. code expects 'tvl', data provides 'tvl_usd') or an optional field is absent in this record.
+     Next check: Print the dict's keys at the failing line (print(sorted(d.keys()))) and compare with the key in the code.
+     Fix: Use the actual key name, or use d.get('key', default) when the field is genuinely optional.
+  2. The data shape changed upstream (API/JSON schema renamed or nested the field).
+     Next check: Inspect one raw record end-to-end and diff its structure against what the code assumes.
+     Fix: Update the access path to the current schema and validate the shape once at load time.
+
+Note: cause ranking is pattern-based, not proof. Verify with the next check before applying a fix.

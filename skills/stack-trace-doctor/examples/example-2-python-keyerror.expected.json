@@ -1,0 +1,86 @@
+{
+  "tool": "stack-trace-doctor",
+  "version": "1.0.0",
+  "source": "examples/example-2-python-keyerror.txt",
+  "language": "python",
+  "errorType": "KeyError",
+  "message": "'tvl'",
+  "code": null,
+  "innermostUserFrame": {
+    "function": "row_tvl",
+    "file": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py",
+    "line": 13,
+    "column": null,
+    "location": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py:13",
+    "source": "return row[\"tvl\"]"
+  },
+  "counts": {
+    "total": 5,
+    "user": 5,
+    "library": 0,
+    "internal": 0
+  },
+  "frames": [
+    {
+      "function": "<module>",
+      "file": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py",
+      "line": 33,
+      "column": null,
+      "kind": "user",
+      "location": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py:33"
+    },
+    {
+      "function": "main",
+      "file": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py",
+      "line": 26,
+      "column": null,
+      "kind": "user",
+      "location": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py:26"
+    },
+    {
+      "function": "summarize",
+      "file": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py",
+      "line": 18,
+      "column": null,
+      "kind": "user",
+      "location": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py:18"
+    },
+    {
+      "function": "<genexpr>",
+      "file": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py",
+      "line": 18,
+      "column": null,
+      "kind": "user",
+      "location": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py:18"
+    },
+    {
+      "function": "row_tvl",
+      "file": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py",
+      "line": 13,
+      "column": null,
+      "kind": "user",
+      "location": "/home/hatch/workspace/agensi-wave4/stack-trace-doctor/demo-evidence/producers/summarize_board.py:13"
+    }
+  ],
+  "chain": null,
+  "matchedPattern": "py-keyerror",
+  "matchedPatterns": [
+    "py-keyerror"
+  ],
+  "causes": [
+    {
+      "rank": 1,
+      "patternId": "py-keyerror",
+      "cause": "The dictionary does not contain that key — field-name mismatch (e.g. code expects 'tvl', data provides 'tvl_usd') or an optional field is absent in this record.",
+      "check": "Print the dict's keys at the failing line (print(sorted(d.keys()))) and compare with the key in the code.",
+      "fix": "Use the actual key name, or use d.get('key', default) when the field is genuinely optional."
+    },
+    {
+      "rank": 2,
+      "patternId": "py-keyerror",
+      "cause": "The data shape changed upstream (API/JSON schema renamed or nested the field).",
+      "check": "Inspect one raw record end-to-end and diff its structure against what the code assumes.",
+      "fix": "Update the access path to the current schema and validate the shape once at load time."
+    }
+  ]
+}
