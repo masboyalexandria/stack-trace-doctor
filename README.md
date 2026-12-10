@@ -10,7 +10,7 @@ No guessing: causes come from a fixed table of 23 error patterns keyed by error 
 
 ## Get it on Agensi
 
-**→ [Mas Boy's creator profile on Agensi](https://www.agensi.io/r/MASBOY?to=/creators/masboyalexandria)** — this skill is free; the direct listing link replaces this line the moment the listing goes live. The full source is open in this repo either way.
+**→ [Get Stack Trace Doctor free on Agensi](https://www.agensi.io/r/MASBOY?to=/skills/stack-trace-doctor-find-the-real-line-that-broke)** — free with an Agensi account. The full source is open in this repo either way.
 
 ## Install
 
